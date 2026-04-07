@@ -226,6 +226,7 @@ def sample_generations(ds, model, tokenizer, n_sample=5, max_new_tokens=100):
         outputs = model.generate(
             input_ids.repeat(n_sample, 1),
             attention_mask=input_ids.ne(tokenizer.pad_token_id).repeat(n_sample, 1),
+            do_sample=True,
             temperature=1.0,
             top_p=0.95,
             max_new_tokens=max_new_tokens,
